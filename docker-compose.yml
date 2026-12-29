@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+    container_name: app
+    depends_on:
+      - db
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/speakbuddy
+      - SPRING_DATASOURCE_USERNAME=user-postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres-password-dummy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./files:/files
+  db:
+    image: 'postgres:14.15-alpine3.20'
+    container_name: db
+    environment:
+      - POSTGRES_DB=speakbuddy
+      - POSTGRES_USER=user-postgres
+      - POSTGRES_PASSWORD=postgres-password-dummy
+    ports:
+      - "5433:5432"
